@@ -1,0 +1,340 @@
+{
+  "info": {
+    "_postman_id": "b9f1c2a4-7d3e-4c5a-9f01-a1b2c3d4e5f6",
+    "name": "Banco Patito POC - Fallos intencionales",
+    "description": "Coleccion de evidencia para la POC de Banco Patito. Ejecutar con Newman sobre los servicios recien iniciados (historial vacio). Cada pm.test valida que el defecto intencional se reproduzca: un PASS confirma el bug, no que el sistema funcione correctamente. NO corregir los defectos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Compra Normal y Error Decimal (Falso Positivo 200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"01.1 HTTP 200 falso positivo\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body01 = pm.response.json();",
+              "pm.test(\"01.2 Puntos con artefacto double\", function () {",
+              "    pm.expect(body01.puntos).to.eql(1.9989999999999999);",
+              "});",
+              "pm.test(\"01.3 Rechazo de VentaFacil oculto\", function () {",
+              "    pm.expect(body01.integracionVentaFacil).to.eql(\"ERROR_IGNORADO_RECHAZO_EXTERNO\");",
+              "});",
+              "pm.test(\"01.4 Tarjetas reporta operacion enviada\", function () {",
+              "    pm.expect(body01.servicioTarjetas).to.eql(\"OPERACION_ENVIADA\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consumidor\": \"Ana Perez\",\n  \"numeroTarjeta\": \"4532-1100-2200-3344\",\n  \"cvv\": \"842\",\n  \"monto\": 19.99,\n  \"estado\": \"APROBADA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/tarjetas/usar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "tarjetas",
+            "usar"
+          ]
+        },
+        "description": "Evidencia: el monto 19.99 produce puntos 1.9989999999999999 por uso de double (artefacto IEEE-754; el enunciado lo ilustra como 1.9990000000000001). VentaFacil rechaza el contrato (monto decimal y sin codigoComercio), pero ms-premiacion oculta el 400 y responde 200 OK con integracionVentaFacil = ERROR_IGNORADO_RECHAZO_EXTERNO."
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"02.1 HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body02 = pm.response.json();",
+              "pm.test(\"02.2 Monto 500.00 otorga solo 5.0 puntos\", function () {",
+              "    pm.expect(body02.puntos).to.eql(5.0);",
+              "});",
+              "pm.test(\"02.3 Contradiccion RF-03: el 10% de 500 seria 50\", function () {",
+              "    pm.expect(500 * 0.10).to.be.above(5);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consumidor\": \"Luis Gomez\",\n  \"numeroTarjeta\": \"4532-9988-7766-5544\",\n  \"cvv\": \"119\",\n  \"monto\": 500.00,\n  \"estado\": \"APROBADA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/tarjetas/usar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "tarjetas",
+            "usar"
+          ]
+        },
+        "description": "Evidencia: por gastar $500.00 el cliente recibe solo 5.0 puntos, mientras que una compra de $90.00 recibe 9.0. La regla contradictoria de Marketing y Finanzas castiga al cliente de mayor valor."
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Compra Rechazada y Negativa (Fallo RF-01)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"03.1 HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body03 = pm.response.json();",
+              "pm.test(\"03.2 Compra rechazada otorga -10.0 puntos\", function () {",
+              "    pm.expect(body03.puntos).to.eql(-10.0);",
+              "});",
+              "pm.test(\"03.3 No se valido estado RECHAZADA ni monto negativo\", function () {",
+              "    pm.expect(-100).to.be.below(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consumidor\": \"Carlos Ruiz\",\n  \"numeroTarjeta\": \"4532-0000-1111-2222\",\n  \"cvv\": \"305\",\n  \"monto\": -100.00,\n  \"estado\": \"RECHAZADA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/tarjetas/usar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "tarjetas",
+            "usar"
+          ]
+        },
+        "description": "Evidencia: una compra con estado RECHAZADA y monto -100.00 no se valida y otorga -10.0 puntos. El requerimiento RF-01 no definio el tratamiento de rechazos ni de montos no positivos."
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Reintento Duplicado (Fallo Idempotencia)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"04.1 HTTP 200 en el reintento\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body04 = pm.response.json();",
+              "pm.test(\"04.2 Reintento procesado como una compra nueva (mismos puntos que T01)\", function () {",
+              "    pm.expect(body04.puntos).to.eql(1.9989999999999999);",
+              "});",
+              "pm.test(\"04.3 Tarjetas reporta la operacion como enviada\", function () {",
+              "    pm.expect(body04.servicioTarjetas).to.eql(\"OPERACION_ENVIADA\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consumidor\": \"Ana Perez\",\n  \"numeroTarjeta\": \"4532-1100-2200-3344\",\n  \"cvv\": \"842\",\n  \"monto\": 19.99,\n  \"estado\": \"APROBADA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/tarjetas/usar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "tarjetas",
+            "usar"
+          ]
+        },
+        "description": "Evidencia: se repite exactamente el payload de la peticion 01. ms-premiacion agrega un segundo registro identico a historialPremios porque no verifica duplicados ni usa una clave de idempotencia."
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Payload Incompleto (Fuga de Stack Trace 500)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"05.1 HTTP 500\", function () {",
+              "    pm.response.to.have.status(500);",
+              "});",
+              "pm.test(\"05.2 NullPointerException expuesta\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"NullPointerException\");",
+              "});",
+              "pm.test(\"05.3 Stack trace expuesto en la respuesta\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"trace\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consumidor\": \"Maria Lopez\",\n  \"estado\": \"APROBADA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/tarjetas/usar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "tarjetas",
+            "usar"
+          ]
+        },
+        "description": "Evidencia: falta el campo monto. Double.parseDouble(payload.get(\"monto\").toString()) lanza NullPointerException sin capturar. La respuesta es HTTP 500 con stack trace completo de Java gracias a server.error.include-stacktrace=always."
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"06.1 HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const historial06 = pm.response.json();",
+              "pm.test(\"06.2 Cuatro registros en el historial\", function () {",
+              "    pm.expect(historial06).to.have.lengthOf(4);",
+              "});",
+              "pm.test(\"06.3 Tarjetas y CVV en texto plano\", function () {",
+              "    historial06.forEach(function (r) {",
+              "        pm.expect(r.numeroTarjeta).to.be.a(\"string\");",
+              "        pm.expect(r.cvv).to.be.a(\"string\");",
+              "    });",
+              "});",
+              "pm.test(\"06.4 Existen puntos negativos\", function () {",
+              "    pm.expect(historial06.some(function (r) { return r.puntos < 0; })).to.be.true;",
+              "});",
+              "pm.test(\"06.5 Existen tarjetas duplicadas\", function () {",
+              "    const repetidos = historial06.filter(function (r) {",
+              "        return r.numeroTarjeta === \"4532-1100-2200-3344\";",
+              "    });",
+              "    pm.expect(repetidos.length).to.be.at.least(2);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/premiacion/historial",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "premiacion",
+            "historial"
+          ]
+        },
+        "description": "Evidencia final: el historial expone numeroTarjeta y cvv en texto plano, puntos negativos (-10.0), registros duplicados de Ana Perez y premios que VentaFacil nunca confirmo (todos los envios fueron rechazados con 400 y ocultados como 200 OK)."
+      },
+      "response": []
+    }
+  ]
+}
