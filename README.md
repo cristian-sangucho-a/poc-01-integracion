@@ -234,6 +234,12 @@ Resultados almacenados:
 
 > Los tests asumen un historial vacío. Si los servicios ya tienen registros, el test `06` fallará porque espera exactamente 4 registros. El runner se encarga de arrancar servicios limpios.
 
+### Documento de presentación
+
+Para recorrer la cadena completa **defecto por defecto** (causa gerencial → requerimiento → código → test → resultado), con enlaces directos a las líneas de código y a cada evidencia, ver:
+
+- [`TRAZABILIDAD_DEFECTOS.md`](TRAZABILIDAD_DEFECTOS.md)
+
 ---
 
 ## 7. Defectos que se mantienen deliberadamente

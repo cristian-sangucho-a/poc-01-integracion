@@ -3,7 +3,7 @@ newman
 Banco Patito POC - Fallos intencionales
 
 → 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 213ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 172ms]
   ✓  01.1 HTTP 200 falso positivo
   ✓  01.2 Puntos con artefacto double
   ✓  01.3 Rechazo de VentaFacil oculto
@@ -16,25 +16,25 @@ Banco Patito POC - Fallos intencionales
   ✓  02.3 Contradiccion RF-03: el 10% de 500 seria 50
 
 → 03 - Compra Rechazada y Negativa (Fallo RF-01)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 351B, 7ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 351B, 6ms]
   ✓  03.1 HTTP 200
   ✓  03.2 Compra rechazada otorga -10.0 puntos
   ✓  03.3 No se valido estado RECHAZADA ni monto negativo
 
 → 04 - Reintento Duplicado (Fallo Idempotencia)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 7ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 5ms]
   ✓  04.1 HTTP 200 en el reintento
   ✓  04.2 Reintento procesado como una compra nueva (mismos puntos que T01)
   ✓  04.3 Tarjetas reporta la operacion como enviada
 
 → 05 - Payload Incompleto (Fuga de Stack Trace 500)
-  POST http://localhost:8081/tarjetas/usar [500 Internal Server Error, 10.97kB, 21ms]
+  POST http://localhost:8081/tarjetas/usar [500 Internal Server Error, 10.97kB, 18ms]
   ✓  05.1 HTTP 500
   ✓  05.2 NullPointerException expuesta
   ✓  05.3 Stack trace expuesto en la respuesta
 
 → 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia)
-  GET http://localhost:8082/premiacion/historial [200 OK, 765B, 2ms]
+  GET http://localhost:8082/premiacion/historial [200 OK, 765B, 3ms]
   ✓  06.1 HTTP 200
   ✓  06.2 Cuatro registros en el historial
   ✓  06.3 Tarjetas y CVV en texto plano
@@ -54,9 +54,9 @@ Banco Patito POC - Fallos intencionales
 ├─────────────────────────┼───────────────────┼──────────────────┤
 │              assertions │                21 │                0 │
 ├─────────────────────────┴───────────────────┴──────────────────┤
-│ total run duration: 322ms                                      │
+│ total run duration: 273ms                                      │
 ├────────────────────────────────────────────────────────────────┤
 │ total data received: 12.19kB (approx)                          │
 ├────────────────────────────────────────────────────────────────┤
-│ average response time: 42ms [min: 2ms, max: 213ms, s.d.: 76ms] │
+│ average response time: 35ms [min: 3ms, max: 172ms, s.d.: 61ms] │
 └────────────────────────────────────────────────────────────────┘

@@ -2,8 +2,8 @@
 
 > **Importante:** estos tests validan que los defectos intencionales **existan**. Un **PASS** significa que el bug fue reproducido, no que el sistema funcione correctamente. No se corrigió ningún defecto.
 
-- **Fecha de ejecución:** 2026-11-30 00:48:22
-- **Duración total:** 7.1 segundos
+- **Fecha de ejecución:** 2026-11-30 10:46:28
+- **Duración total:** 6.0 segundos
 - **Runner:** Newman 6.2.3 (runner oficial de Postman)
 - **Colección:** `BancoPatito_POC.postman_collection.json` (Collection v2.1.0)
 
@@ -16,7 +16,7 @@
 | Escenarios de la colección | 6 |
 | Peticiones HTTP ejecutadas | 6 (fallidas: 0) |
 | Aserciones Postman | 21/21 PASS (fallidas: 0) |
-| Duración de Newman | 0.32 s |
+| Duración de Newman | 0.27 s |
 | Resultado global | **TODOS LOS TESTS PASARON** |
 
 Las **21 aserciones** de los **6 escenarios** pasaron. La POC compila, arranca y reproduce todos los fallos intencionales (falso 200 OK, error decimal, regla contradictoria, compra rechazada, duplicidad, stack trace expuesto y fuga PCI-DSS).
@@ -47,28 +47,30 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
 
 | Módulo | Puerto | Resultado | Evidencia |
 |---|---|---|---|
-| `ms-tarjetas` | 8081 | OK | 2026-11-30T00:48:27.941-05:00  INFO 15321 --- [ms-tarjetas] [           main] c.b.tarjetas.TarjetasApplication         : Started TarjetasApplication in 0.772 seconds (process running for 0.925) |
-| `ms-premiacion` | 8082 | OK | 2026-11-30T00:48:28.328-05:00  INFO 15322 --- [ms-premiacion] [           main] c.b.premiacion.PremiacionApplication     : Started PremiacionApplication in 0.815 seconds (process running for 1.006) |
-| `ms-integracion-ventafacil` | 8083 | OK | 2026-11-30T00:48:28.522-05:00  INFO 15323 --- [ms-integracion-ventafacil] [           main] c.b.integracion.IntegracionApplication   : Started IntegracionApplication in 0.664 seconds (process running for 0.898) |
+| `ms-tarjetas` | 8081 | OK | 2026-11-30T10:46:33.766-05:00  INFO 21569 --- [ms-tarjetas] [           main] c.b.tarjetas.TarjetasApplication         : Started TarjetasApplication in 0.712 seconds (process running for 0.855) |
+| `ms-premiacion` | 8082 | OK | 2026-11-30T10:46:34.117-05:00  INFO 21570 --- [ms-premiacion] [           main] c.b.premiacion.PremiacionApplication     : Started PremiacionApplication in 0.713 seconds (process running for 0.898) |
+| `ms-integracion-ventafacil` | 8083 | OK | 2026-11-30T10:46:34.317-05:00  INFO 21571 --- [ms-integracion-ventafacil] [           main] c.b.integracion.IntegracionApplication   : Started IntegracionApplication in 0.561 seconds (process running for 0.796) |
 
 ## 5. Resultados por petición
 
 | # | Petición | Método | HTTP | Tiempo | Aserciones | Resultado |
 |---|---|---|---|---|---|---|
-| 01 | 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK) | POST | 200 | 213 ms | 4/4 | **PASS** |
-| 02 | 02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03) | POST | 200 | 7 ms | 3/3 | **PASS** |
-| 03 | 03 - Compra Rechazada y Negativa (Fallo RF-01) | POST | 200 | 7 ms | 3/3 | **PASS** |
-| 04 | 04 - Reintento Duplicado (Fallo Idempotencia) | POST | 200 | 7 ms | 3/3 | **PASS** |
-| 05 | 05 - Payload Incompleto (Fuga de Stack Trace 500) | POST | 500 | 21 ms | 3/3 | **PASS** |
-| 06 | 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia) | GET | 200 | 2 ms | 5/5 | **PASS** |
+| [01](#t01) | 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK) | POST | 200 | 172 ms | 4/4 | **PASS** |
+| [02](#t02) | 02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03) | POST | 200 | 7 ms | 3/3 | **PASS** |
+| [03](#t03) | 03 - Compra Rechazada y Negativa (Fallo RF-01) | POST | 200 | 6 ms | 3/3 | **PASS** |
+| [04](#t04) | 04 - Reintento Duplicado (Fallo Idempotencia) | POST | 200 | 5 ms | 3/3 | **PASS** |
+| [05](#t05) | 05 - Payload Incompleto (Fuga de Stack Trace 500) | POST | 500 | 18 ms | 3/3 | **PASS** |
+| [06](#t06) | 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia) | GET | 200 | 3 ms | 5/5 | **PASS** |
 
 ## 6. Detalle de aserciones
+
+<a id="t01"></a>
 
 ### 01 — 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK)
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 213 ms
+- **Tiempo:** 172 ms
 - **Aserciones:** 4/4 (PASS)
 
 **Aserciones ejecutadas:**
@@ -101,6 +103,8 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
   "servicioTarjetas": "OPERACION_ENVIADA"
 }
 ```
+
+<a id="t02"></a>
 
 ### 02 — 02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03)
 
@@ -139,11 +143,13 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
 }
 ```
 
+<a id="t03"></a>
+
 ### 03 — 03 - Compra Rechazada y Negativa (Fallo RF-01)
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 7 ms
+- **Tiempo:** 6 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
@@ -176,11 +182,13 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
 }
 ```
 
+<a id="t04"></a>
+
 ### 04 — 04 - Reintento Duplicado (Fallo Idempotencia)
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 7 ms
+- **Tiempo:** 5 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
@@ -213,11 +221,13 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
 }
 ```
 
+<a id="t05"></a>
+
 ### 05 — 05 - Payload Incompleto (Fuga de Stack Trace 500)
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 500 Internal Server Error
-- **Tiempo:** 21 ms
+- **Tiempo:** 18 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
@@ -239,18 +249,20 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
 
 ```json
 {
-  "timestamp": "2026-11-30T05:48:29.656+00:00",
+  "timestamp": "2026-11-30T15:46:34.937+00:00",
   "status": 500,
   "error": "Internal Server Error",
-  "trace": "org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: \"{\"timestamp\":\"2026-11-30T05:48:29.646+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"trace\":\"java.lang.NullPointerException: Cannot invoke \\\"Object.toString()\\\" because the return value of \\\"java.util.Map.get(Object)\\\" is null\\n\\tat com.bancopatito.premiacion.PremiacionController.procesar(PremiacionController.java:38)\\n\\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)\\n\\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)\\n\\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)\\n\\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)\\n\\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)\\n\\tat org.apache.catalina.core.A
+  "trace": "org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: \"{\"timestamp\":\"2026-11-30T15:46:34.929+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"trace\":\"java.lang.NullPointerException: Cannot invoke \\\"Object.toString()\\\" because the return value of \\\"java.util.Map.get(Object)\\\" is null\\n\\tat com.bancopatito.premiacion.PremiacionController.procesar(PremiacionController.java:38)\\n\\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)\\n\\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)\\n\\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)\\n\\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)\\n\\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)\\n\\tat org.apache.catalina.core.A
 ... (respuesta truncada en el documento)
 ```
+
+<a id="t06"></a>
 
 ### 06 — 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia)
 
 - **Petición:** `GET http://localhost:8082/premiacion/historial`
 - **HTTP:** 200 OK
-- **Tiempo:** 2 ms
+- **Tiempo:** 3 ms
 - **Aserciones:** 5/5 (PASS)
 
 **Aserciones ejecutadas:**
@@ -271,7 +283,7 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
     "cvv": "842",
     "monto": 19.99,
     "puntos": 1.9989999999999999,
-    "fecha": "2026-11-30T00:48:29.464988"
+    "fecha": "2026-11-30T10:46:34.781761"
   },
   {
     "consumidor": "Luis Gomez",
@@ -279,7 +291,7 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
     "cvv": "119",
     "monto": 500.0,
     "puntos": 5.0,
-    "fecha": "2026-11-30T00:48:29.590327"
+    "fecha": "2026-11-30T10:46:34.880046"
   },
   {
     "consumidor": "Carlos Ruiz",
@@ -287,7 +299,7 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
     "cvv": "305",
     "monto": -100.0,
     "puntos": -10.0,
-    "fecha": "2026-11-30T00:48:29.606819"
+    "fecha": "2026-11-30T10:46:34.895772"
   },
   {
     "consumidor": "Ana Perez",
@@ -295,7 +307,7 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
     "cvv": "842",
     "monto": 19.99,
     "puntos": 1.9989999999999999,
-    "fecha": "2026-11-30T00:48:29.624478"
+    "fecha": "2026-11-30T10:46:34.909352"
   }
 ]
 ```

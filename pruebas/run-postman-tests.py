@@ -428,7 +428,7 @@ def main():
             ok = total > 0 and passed == total
             raw_url = request_url(request)
             lines.append(
-                f"| {index:02d} | {item.get('name', '')} | {request.get('method', '')} | "
+                f"| [{index:02d}](#t{index:02d}) | {item.get('name', '')} | {request.get('method', '')} | "
                 f"{response.get('code', '')} | {response.get('responseTime', '')} ms | "
                 f"{passed}/{total} | {'**PASS**' if ok else '**FAIL**'} |"
             )
@@ -446,6 +446,8 @@ def main():
                 for assertion in assertions_list
                 if not assertion.get("error") and not assertion.get("skipped")
             )
+            lines.append(f'<a id="t{index:02d}"></a>')
+            lines.append("")
             lines.append(f"### {index:02d} — {item.get('name', '')}")
             lines.append("")
             lines.append(f"- **Petición:** `{request.get('method', '')} {raw_url}`")
