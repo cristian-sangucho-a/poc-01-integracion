@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "b9f1c2a4-7d3e-4c5a-9f01-a1b2c3d4e5f6",
     "name": "Banco Patito POC - Fallos intencionales",
-    "description": "Coleccion de evidencia para la POC de Banco Patito. Ejecutar con Newman sobre los servicios recien iniciados (historial vacio). Cada pm.test valida que el defecto intencional se reproduzca: un PASS confirma el bug, no que el sistema funcione correctamente. NO corregir los defectos.",
+    "description": "Coleccion de evidencia para la POC de Banco Patito. Ejecutar con Newman sobre los servicios recien iniciados (historial vacio). Cada pm.test valida que el defecto intencional se reproduzca: un PASS confirma el bug, no que el sistema funcione correctamente. Incluye aserciones etiquetadas con RNF-05 (seguridad: CVV/PAN en texto plano, historial sin autenticacion, stack trace expuesto). NO corregir los defectos.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -242,7 +242,7 @@
               "pm.test(\"05.2 NullPointerException expuesta\", function () {",
               "    pm.expect(pm.response.text()).to.include(\"NullPointerException\");",
               "});",
-              "pm.test(\"05.3 Stack trace expuesto en la respuesta\", function () {",
+              "pm.test(\"05.3 RNF-05.4 Stack trace expuesto en la respuesta\", function () {",
               "    pm.expect(pm.response.json()).to.have.property(\"trace\");",
               "});"
             ],
@@ -290,14 +290,14 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test(\"06.1 HTTP 200\", function () {",
+              "pm.test(\"06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)\", function () {",
               "    pm.response.to.have.status(200);",
               "});",
               "const historial06 = pm.response.json();",
               "pm.test(\"06.2 Cuatro registros en el historial\", function () {",
               "    pm.expect(historial06).to.have.lengthOf(4);",
               "});",
-              "pm.test(\"06.3 Tarjetas y CVV en texto plano\", function () {",
+              "pm.test(\"06.3 RNF-05.1 Tarjetas y CVV en texto plano\", function () {",
               "    historial06.forEach(function (r) {",
               "        pm.expect(r.numeroTarjeta).to.be.a(\"string\");",
               "        pm.expect(r.cvv).to.be.a(\"string\");",

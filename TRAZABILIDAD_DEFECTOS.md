@@ -22,7 +22,7 @@
 ```
 Causa raíz gerencial
         ↓
-Requerimiento defectuoso (RF-01 / RF-02 / RF-03 / RNF-04)
+Requerimiento defectuoso (RF-01 / RF-02 / RF-03 / RNF-04 / RNF-05)
         ↓
 Decisión de implementación en código
         ↓
@@ -37,14 +37,14 @@ Resultado real (PASS = defecto reproducido)
 | **D-02** | Precisión monetaria con `double` | [RF-03](README.md#L81) | [PremiacionController:38-44](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L38-L44) | [Postman 01](BancoPatito_POC.postman_collection.json#L10-L67) | [T01](RESULTADOS_TESTS_POSTMAN.md#t01) | Alta |
 | **D-03** | Regla VIP contradictoria | [RF-03](README.md#L81) | [PremiacionController:43-44](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L43-L44) | [Postman 02](BancoPatito_POC.postman_collection.json#L68-L122) | [T02](RESULTADOS_TESTS_POSTMAN.md#t02) | Crítica |
 | **D-04** | Payload incompleto provoca NPE 500 | [RF-01](README.md#L56) | [PremiacionController:38](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L38) | [Postman 05](BancoPatito_POC.postman_collection.json#L233-L286) | [T05](RESULTADOS_TESTS_POSTMAN.md#t05) | Alta |
-| **D-05** | Stack trace expuesto al cliente | [RNF-04](README.md#L92) | [application.properties:3](ms-premiacion/src/main/resources/application.properties#L3) | [Postman 05](BancoPatito_POC.postman_collection.json#L233-L286) | [T05](RESULTADOS_TESTS_POSTMAN.md#t05) | Alta |
+| **D-05** | Stack trace expuesto al cliente | [RNF-05.4](README.md#L125) | [application.properties:3](ms-premiacion/src/main/resources/application.properties#L3) | [Postman 05](BancoPatito_POC.postman_collection.json#L233-L286) | [T05](RESULTADOS_TESTS_POSTMAN.md#t05) | Alta |
 | **D-06** | Contrato VentaFácil supuesto | [RF-02](README.md#L68) | [PremiacionController:63-74](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L63-L74) | [Postman 01](BancoPatito_POC.postman_collection.json#L10-L67) | [T01](RESULTADOS_TESTS_POSTMAN.md#t01) | Crítica |
 | **D-07** | Exception swallowing / falso 200 OK | [RF-02](README.md#L68) | [PremiacionController:61-82](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L61-L82) | [Postman 01](BancoPatito_POC.postman_collection.json#L10-L67) | [T01](RESULTADOS_TESTS_POSTMAN.md#t01) | Crítica |
 | **D-08** | Registro antes de confirmar integración | [RF-02](README.md#L68) | [PremiacionController:46-54](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L46-L54) | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) | Alta |
 | **D-09** | Falta de idempotencia y duplicados | [RF-01](README.md#L56) | [PremiacionController:28-54](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L28-L54) | [Postman 04](BancoPatito_POC.postman_collection.json#L178-L232) | [T04](RESULTADOS_TESTS_POSTMAN.md#t04) | Alta |
-| **D-10** | Tarjeta y CVV almacenados en texto plano | [RNF-04](README.md#L92) | [PremiacionController:40-50](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L40-L50) | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) | Crítica |
-| **D-11** | Historial público sin autenticación | [RNF-04](README.md#L92) | [PremiacionController:85-87](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L85-L87) | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) | Crítica |
-| **D-12** | Reenvío de tarjeta/CVV sin enmascarar | [RNF-04](README.md#L92) | [TarjetasController:26-31](ms-tarjetas/src/main/java/com/bancopatito/tarjetas/TarjetasController.java#L26-L31) | [Postman 01](BancoPatito_POC.postman_collection.json#L10-L67) | [T01](RESULTADOS_TESTS_POSTMAN.md#t01) | Crítica |
+| **D-10** | Tarjeta y CVV almacenados en texto plano | [RNF-05.1](README.md#L122) | [PremiacionController:40-50](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L40-L50) | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) | Crítica |
+| **D-11** | Historial público sin autenticación | [RNF-05.2](README.md#L123) | [PremiacionController:85-87](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L85-L87) | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) | Crítica |
+| **D-12** | Reenvío de tarjeta/CVV sin enmascarar | [RNF-05.3](README.md#L124) | [TarjetasController:26-31](ms-tarjetas/src/main/java/com/bancopatito/tarjetas/TarjetasController.java#L26-L31) | [Postman 01](BancoPatito_POC.postman_collection.json#L10-L67) | [T01](RESULTADOS_TESTS_POSTMAN.md#t01) | Crítica |
 | **D-13** | Estado en memoria, sin persistencia ni atomicidad | [RNF-04](README.md#L92) | [PremiacionController:28](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L28) | [Postman 04](BancoPatito_POC.postman_collection.json#L178-L232) | [T04](RESULTADOS_TESTS_POSTMAN.md#t04) | Alta |
 
 ---
@@ -74,6 +74,39 @@ ms-premiacion oculta el 400 y responde 200 OK
         ▼
 GET :8082/premiacion/historial  →  tarjeta, CVV, puntos negativos, duplicados
 ```
+
+---
+
+## 2.1 RNF-05 — Requerimiento no funcional de seguridad (ambiguo y contradictorio)
+
+El proyecto sí documentó un requerimiento no funcional de seguridad, pero lo redactó de forma defectuosa. **RNF-05 no define controles verificables**: usa expresiones como “controles de seguridad del banco”, “información necesaria” y “detalle técnico” sin precisar qué se debe cifrar, enmascarar, almacenar, autenticar o exponer. El código no incumplió un requisito claro: aplicó la interpretación más literal y barata que el propio texto permitía.
+
+**Texto del requerimiento (defectuoso):**
+
+> “Aplicar los controles de seguridad del banco para proteger la información de la tarjeta, conservar la información necesaria para auditoría, permitir que auditoría y soporte consulten el historial, enviar al aliado los datos de la compra y mostrar el detalle técnico de los errores cuando sea necesario.”
+
+**Por qué es un mal requerimiento:**
+
+- No existe un “estándar de seguridad del banco” documentado al que remitirse; el requisito delega la definición en un documento inexistente.
+- No distingue “proteger” de “cifrar”, “enmascarar” o “no almacenar”. Guardar el CVV en texto plano cabe en “conservar la información necesaria para auditoría”.
+- No define qué datos son “necesarios” para el aliado; enviar tarjeta y CVV es una interpretación posible.
+- No define quiénes son “auditoría y soporte” ni cómo se autentican; un endpoint público también cumple la frase.
+- No separa el “detalle técnico” interno de la respuesta al cliente; el stack trace completo cabe en el texto.
+- Contradice RNF-04 (“guardar toda la información”) y RF-02 (“enviar la información de la compra”), sin arbitrar el conflicto.
+
+| Sub-requisito | Texto ambiguo | Interpretación que tomó el código | Defecto | Evidencia |
+|---|---|---|---|---|
+| **RNF-05.1** | “Conservar la información de la tarjeta necesaria para auditoría” | Guarda `numeroTarjeta` y `cvv` completos, sin cifrar ni enmascarar | [D-10](#d-10) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) — aserción `06.3` |
+| **RNF-05.2** | “Permitir que auditoría y soporte consulten el historial” | `GET /premiacion/historial` público, sin autenticación ni autorización | [D-11](#d-11) | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) — aserción `06.1` |
+| **RNF-05.3** | “Enviar al aliado la información de la compra” | `ms-tarjetas` reenvía el payload completo y `ms-premiacion` envía tarjeta/CVV a VentaFácil | [D-12](#d-12) | [T01](RESULTADOS_TESTS_POSTMAN.md#t01) y [T06](RESULTADOS_TESTS_POSTMAN.md#t06) |
+| **RNF-05.4** | “Mostrar el detalle técnico de los errores cuando sea necesario” | `server.error.include-stacktrace=always` en los 3 servicios y sin `@ControllerAdvice` | [D-05](#d-05) | [T05](RESULTADOS_TESTS_POSTMAN.md#t05) — aserción `05.3` |
+
+**Contradicciones que agravan el defecto:**
+
+- **RNF-04** pide “guardar toda la información” y “mostrar el detalle técnico”; RNF-05 no aclara qué parte de esa información es sensible ni dónde debe mostrarse el detalle.
+- **RF-02** no define qué datos debe recibir VentaFácil; RNF-05 tampoco los limita, así que enviar tarjeta y CVV queda dentro de la ambigüedad.
+
+**Impacto:** la POC almacena y expone datos de tarjeta que PCI-DSS prohíbe retener (el CVV nunca debe almacenarse) y permite que cualquiera con acceso a la red lea el historial completo. La causa raíz es el requerimiento ambiguo; el código solo siguió su interpretación literal.
 
 ---
 
@@ -299,12 +332,14 @@ Aserciones: `05.1 HTTP 500` y `05.2 NullPointerException expuesta`.
 
 ---
 
+<a id="d-05"></a>
+
 ### D-05 — Stack trace expuesto al cliente
 
 | Campo | Detalle |
 |---|---|
-| **Requerimiento** | [RNF-04 — Auditoría y soporte](README.md#L92) |
-| **Causa raíz gerencial** | Se pidió “mostrar el detalle técnico para soporte” sin distinguir entre logs internos y respuesta al cliente. |
+| **Requerimiento** | [RNF-05.4 — “Mostrar el detalle técnico de los errores”](README.md#L125) (ambiguo; contradicho por [RNF-04](README.md#L92)) |
+| **Causa raíz gerencial** | Se pidió “mostrar el detalle técnico para soporte” sin distinguir entre logs internos y respuesta al cliente; RNF-05 tampoco aclaró dónde mostrarlo. |
 | **Código** | [ms-premiacion/application.properties:3](ms-premiacion/src/main/resources/application.properties#L3), [ms-tarjetas/application.properties:3](ms-tarjetas/src/main/resources/application.properties#L3), [ms-integracion-ventafacil/application.properties:3](ms-integracion-ventafacil/src/main/resources/application.properties#L3) |
 | **Prueba** | [Postman 05](BancoPatito_POC.postman_collection.json#L233-L286) |
 | **Resultado** | [T05](RESULTADOS_TESTS_POSTMAN.md#t05) — `trace` con clases y rutas internas |
@@ -322,7 +357,7 @@ Los tres servicios incluyen siempre la traza completa. Además, la POC no tiene 
 
 La petición 05 recibe un HTTP 500 cuyo campo `trace` contiene `PremiacionController.java:38`, paquetes de Spring, Tomcat y la JVM.
 
-Aserción: `05.3 Stack trace expuesto en la respuesta`.
+Aserción: `05.3 RNF-05.4 Stack trace expuesto en la respuesta`.
 
 **Impacto:** un atacante obtiene nombres de clases, versiones, rutas y estructura interna. Es información de reconocimiento que facilita exploits y aumenta el riesgo operativo.
 
@@ -491,12 +526,14 @@ Aserciones: `04.2 Reintento procesado como una compra nueva` y `06.5 Existen tar
 
 ---
 
+<a id="d-10"></a>
+
 ### D-10 — Tarjeta y CVV almacenados en texto plano
 
 | Campo | Detalle |
 |---|---|
-| **Requerimiento** | [RNF-04 — “guardar toda la información para auditoría”](README.md#L92) |
-| **Causa raíz gerencial** | Ausencia total del área de Seguridad y de revisión PCI-DSS; se autorizó verbalmente guardar tarjeta y CVV. |
+| **Requerimiento** | [RNF-05.1 — “Conservar la información necesaria para auditoría”](README.md#L122) (ambiguo; contradicho por [RNF-04](README.md#L92)) |
+| **Causa raíz gerencial** | El RNF-05 pedía “conservar la información necesaria” sin prohibir el CVV ni exigir cifrado; el área de Seguridad no revisó nada. |
 | **Código** | [PremiacionController.java:40-50](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L40-L50) |
 | **Prueba** | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) |
 | **Resultado** | [T06](RESULTADOS_TESTS_POSTMAN.md#t06) — tarjetas y CVV visibles |
@@ -512,7 +549,7 @@ registro.put("numeroTarjeta", numeroTarjeta);
 registro.put("cvv", cvv);
 ```
 
-No hay enmascaramiento (`**** **** **** 3344`), cifrado, tokenización ni retención limitada. El CVV **nunca** debe almacenarse según PCI-DSS.
+No hay enmascaramiento (`**** **** **** 3344`), cifrado, tokenización ni retención limitada. El CVV **nunca** debe almacenarse según PCI-DSS, pero el requerimiento solo pedía “conservar la información necesaria para auditoría” y nunca prohibió el CVV ni exigió cifrado. El código siguió esa interpretación literal.
 
 **Resultado real**
 
@@ -528,17 +565,19 @@ No hay enmascaramiento (`**** **** **** 3344`), cifrado, tokenización ni retenc
 ]
 ```
 
-Aserción: `06.3 Tarjetas y CVV en texto plano`.
+Aserción: `06.3 RNF-05.1 Tarjetas y CVV en texto plano`.
 
 **Impacto:** violación directa de PCI-DSS, riesgo de filtración masiva, sanciones regulatorias, pérdida de confianza y responsabilidad legal.
 
 ---
 
+<a id="d-11"></a>
+
 ### D-11 — Historial de premios público, sin autenticación ni autorización
 
 | Campo | Detalle |
 |---|---|
-| **Requerimiento** | [RNF-04](README.md#L92) |
+| **Requerimiento** | [RNF-05.2 — “Permitir que auditoría y soporte consulten el historial”](README.md#L123) (ambiguo) |
 | **Causa raíz gerencial** | Se priorizó “facilitar la auditoría” sin definir quién puede leer el historial ni cómo se protege. |
 | **Código** | [PremiacionController.java:85-87](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L85-L87) |
 | **Prueba** | [Postman 06](BancoPatito_POC.postman_collection.json#L287-L340) |
@@ -564,11 +603,13 @@ No hay token, login, rol, API key ni filtro por consumidor. Cualquiera que alcan
 
 ---
 
+<a id="d-12"></a>
+
 ### D-12 — Reenvío de tarjeta y CVV sin enmascarar entre servicios
 
 | Campo | Detalle |
 |---|---|
-| **Requerimiento** | [RNF-04](README.md#L92) |
+| **Requerimiento** | [RNF-05.3 — “Enviar al aliado la información de la compra”](README.md#L124) (ambiguo) |
 | **Causa raíz gerencial** | Nadie definió minimización de datos ni qué campos debía recibir cada servicio o el aliado. |
 | **Código** | [TarjetasController.java:26-31](ms-tarjetas/src/main/java/com/bancopatito/tarjetas/TarjetasController.java#L26-L31) y [PremiacionController.java:63-74](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java#L63-L74) |
 | **Prueba** | [Postman 01](BancoPatito_POC.postman_collection.json#L10-L67) |
@@ -639,7 +680,7 @@ Orden sugerido para una exposición de 5–8 minutos:
 2. **Defecto de negocio más visible (1 min):** D-03. Mostrar el requerimiento, la línea 44 y el resultado de T02: `$500 → 5 puntos`.
 3. **Fallo de integración (1 min):** D-06 y D-07. Mostrar el contrato real en `IntegracionController` y el falso 200 OK de T01.
 4. **Fallo de validación y error técnico (1 min):** D-04 y D-05. Mostrar el `NullPointerException` y la traza de T05.
-5. **Riesgo de seguridad (2 min):** D-10, D-11 y D-12. Mostrar el historial de T06 con tarjeta y CVV en texto plano.
+5. **RNF-05 y riesgo de seguridad (2 min):** mostrar el requerimiento de seguridad ambiguo y los defectos D-10, D-11, D-12 y D-05. Enseñar el historial de T06 con tarjeta y CVV en texto plano y la traza de T05.
 6. **Cierre (30 s):** D-09 y D-13. Explicar duplicados y estado en memoria; recalcar que los tests **pasan porque los bugs existen**.
 
 ---
@@ -649,7 +690,8 @@ Orden sugerido para una exposición de 5–8 minutos:
 | Recurso | Enlace |
 |---|---|
 | Requerimientos defectuosos | [README.md — sección 3](README.md#L54) |
-| Matriz de trazabilidad original | [README.md — sección 4](README.md#L107) |
+| RNF-05 — Seguridad (ambiguo) | [README.md — RNF-05](README.md#L104) |
+| Matriz de trazabilidad original | [README.md — sección 4](README.md#L138) |
 | Código de premiación | [PremiacionController.java](ms-premiacion/src/main/java/com/bancopatito/premiacion/PremiacionController.java) |
 | Código de tarjetas | [TarjetasController.java](ms-tarjetas/src/main/java/com/bancopatito/tarjetas/TarjetasController.java) |
 | Código de VentaFácil | [IntegracionController.java](ms-integracion-ventafacil/src/main/java/com/bancopatito/integracion/IntegracionController.java) |
@@ -663,7 +705,7 @@ Orden sugerido para una exposición de 5–8 minutos:
 
 ## 6. Conclusión
 
-Los **13 defectos** documentados no son fallos aislados de programación: cada uno se puede rastrear hasta un requerimiento ambiguo, contradictorio o inexistente, y hasta una decisión gerencial que dejó al equipo sin apoyo, sin presupuesto y sin acceso al aliado.
+Los **13 defectos** documentados no son fallos aislados de programación: cada uno se puede rastrear hasta un requerimiento ambiguo, contradictorio o inexistente, y hasta una decisión gerencial que dejó al equipo sin apoyo, sin presupuesto y sin acceso al aliado. El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambigua y sin criterios verificables, y esa ambigüedad es la causa raíz de los defectos D-05, D-10, D-11 y D-12.
 
 La POC demuestra la cadena completa:
 
