@@ -2,8 +2,8 @@
 
 > **Importante:** estos tests validan que los defectos intencionales **existan**. Un **PASS** significa que el bug fue reproducido, no que el sistema funcione correctamente. No se corrigió ningún defecto.
 
-- **Fecha de ejecución:** 2026-11-30 11:20:12
-- **Duración total:** 8.3 segundos
+- **Fecha de ejecución:** 2026-11-30 19:05:41
+- **Duración total:** 6.5 segundos
 - **Runner:** Newman 6.2.3 (runner oficial de Postman)
 - **Colección:** `BancoPatito_POC.postman_collection.json` (Collection v2.1.0)
 
@@ -16,7 +16,7 @@
 | Escenarios de la colección | 6 |
 | Peticiones HTTP ejecutadas | 6 (fallidas: 0) |
 | Aserciones Postman | 21/21 PASS (fallidas: 0) |
-| Duración de Newman | 0.48 s |
+| Duración de Newman | 0.28 s |
 | Resultado global | **TODOS LOS TESTS PASARON** |
 
 Las **21 aserciones** de los **6 escenarios** pasaron. La POC compila, arranca y reproduce todos los fallos intencionales (falso 200 OK, error decimal, regla contradictoria, compra rechazada, duplicidad, stack trace expuesto y fuga PCI-DSS).
@@ -47,31 +47,31 @@ Comando ejecutado en cada módulo: `mvn -B -ntp clean package`
 
 | Módulo | Puerto | Resultado | Evidencia |
 |---|---|---|---|
-| `ms-tarjetas` | 8081 | OK | 2026-11-30T11:20:18.952-05:00  INFO 23717 --- [ms-tarjetas] [           main] c.b.tarjetas.TarjetasApplication         : Started TarjetasApplication in 1.046 seconds (process running for 1.235) |
-| `ms-premiacion` | 8082 | OK | 2026-11-30T11:20:19.447-05:00  INFO 23718 --- [ms-premiacion] [           main] c.b.premiacion.PremiacionApplication     : Started PremiacionApplication in 1.2 seconds (process running for 1.423) |
-| `ms-integracion-ventafacil` | 8083 | OK | 2026-11-30T11:20:19.660-05:00  INFO 23719 --- [ms-integracion-ventafacil] [           main] c.b.integracion.IntegracionApplication   : Started IntegracionApplication in 1.042 seconds (process running for 1.33) |
+| `ms-tarjetas` | 8081 | OK | 2026-11-30T19:05:46.259-05:00  INFO 37179 --- [ms-tarjetas] [           main] c.b.tarjetas.TarjetasApplication         : Started TarjetasApplication in 0.743 seconds (process running for 0.882) |
+| `ms-premiacion` | 8082 | OK | 2026-11-30T19:05:46.715-05:00  INFO 37180 --- [ms-premiacion] [           main] c.b.premiacion.PremiacionApplication     : Started PremiacionApplication in 0.835 seconds (process running for 1.03) |
+| `ms-integracion-ventafacil` | 8083 | OK | 2026-11-30T19:05:46.902-05:00  INFO 37181 --- [ms-integracion-ventafacil] [           main] c.b.integracion.IntegracionApplication   : Started IntegracionApplication in 0.671 seconds (process running for 0.91) |
 
 ## 5. Resultados por petición
 
 | # | Petición | Método | HTTP | Tiempo | Aserciones | Resultado |
 |---|---|---|---|---|---|---|
-| [01](#t01) | 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK) | POST | 200 | 353 ms | 4/4 | **PASS** |
-| [02](#t02) | 02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03) | POST | 200 | 10 ms | 3/3 | **PASS** |
-| [03](#t03) | 03 - Compra Rechazada y Negativa (Fallo RF-01) | POST | 200 | 9 ms | 3/3 | **PASS** |
-| [04](#t04) | 04 - Reintento Duplicado (Fallo Idempotencia) | POST | 200 | 7 ms | 3/3 | **PASS** |
-| [05](#t05) | 05 - Payload Incompleto (Fuga de Stack Trace 500) | POST | 500 | 24 ms | 3/3 | **PASS** |
-| [06](#t06) | 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia) | GET | 200 | 4 ms | 5/5 | **PASS** |
+| [01](#t01) | 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK) | POST | 200 | 170 ms | 4/4 | **PASS** |
+| [02](#t02) | 02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03) | POST | 200 | 7 ms | 3/3 | **PASS** |
+| [03](#t03) | 03 - Compra Rechazada y Negativa (Fallo RF-01) | POST | 200 | 5 ms | 3/3 | **PASS** |
+| [04](#t04) | 04 - Reintento Duplicado (Fallo Idempotencia) | POST | 200 | 5 ms | 3/3 | **PASS** |
+| [05](#t05) | 05 - Payload Incompleto (Fuga de Stack Trace 500) | POST | 500 | 18 ms | 3/3 | **PASS** |
+| [06](#t06) | 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia) | GET | 200 | 2 ms | 5/5 | **PASS** |
 
-## 5.1 Cobertura del RNF-05 (seguridad)
+## 5.1 Cobertura del RNF-01 (seguridad)
 
-El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambigua. El código aplicó su interpretación literal; estas aserciones evidencian el resultado.
+El requerimiento no funcional de seguridad **RNF-01** se redactó de forma ambigua. El código aplicó su interpretación literal; estas aserciones evidencian el resultado.
 
 | Sub-requisito | Evidencia | Aserción |
 |---|---|---|
-| **RNF-05.1** — “Conservar la información necesaria para auditoría” | [06](#t06) | `06.3 RNF-05.1 Tarjetas y CVV en texto plano` |
-| **RNF-05.2** — “Permitir que auditoría y soporte consulten el historial” | [06](#t06) | `06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)` |
-| **RNF-05.3** — “Enviar al aliado la información de la compra” | [01](#t01) + [06](#t06) | Flujo completo con tarjeta/CVV en claro (ver respuestas de 01 y 06) |
-| **RNF-05.4** — “Mostrar el detalle técnico de los errores” | [05](#t05) | `05.3 RNF-05.4 Stack trace expuesto en la respuesta` |
+| **RNF-01.1** — “Conservar la información necesaria para auditoría” | [06](#t06) | `06.3 RNF-01.1 Tarjetas y CVV en texto plano` |
+| **RNF-01.2** — “Permitir que auditoría y soporte consulten el historial” | [06](#t06) | `06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)` |
+| **RNF-01.3** — “Enviar al aliado la información de la compra” | [01](#t01) + [06](#t06) | Flujo completo con tarjeta/CVV en claro (ver respuestas de 01 y 06) |
+| **RNF-01.4** — “Mostrar el detalle técnico de los errores” | [05](#t05) | `05.3 RNF-01.4 Stack trace expuesto en la respuesta` |
 
 ## 6. Detalle de aserciones
 
@@ -81,7 +81,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 353 ms
+- **Tiempo:** 170 ms
 - **Aserciones:** 4/4 (PASS)
 
 **Aserciones ejecutadas:**
@@ -121,7 +121,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 10 ms
+- **Tiempo:** 7 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
@@ -160,7 +160,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 9 ms
+- **Tiempo:** 5 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
@@ -199,7 +199,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 200 OK
-- **Tiempo:** 7 ms
+- **Tiempo:** 5 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
@@ -238,14 +238,14 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 - **Petición:** `POST http://localhost:8081/tarjetas/usar`
 - **HTTP:** 500 Internal Server Error
-- **Tiempo:** 24 ms
+- **Tiempo:** 18 ms
 - **Aserciones:** 3/3 (PASS)
 
 **Aserciones ejecutadas:**
 
 - [x] 05.1 HTTP 500
 - [x] 05.2 NullPointerException expuesta
-- [x] 05.3 RNF-05.4 Stack trace expuesto en la respuesta
+- [x] 05.3 RNF-01.4 Stack trace expuesto en la respuesta
 
 **Body enviado:**
 
@@ -260,10 +260,10 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 ```json
 {
-  "timestamp": "2026-11-30T16:20:21.126+00:00",
+  "timestamp": "2026-12-01T00:05:47.955+00:00",
   "status": 500,
   "error": "Internal Server Error",
-  "trace": "org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: \"{\"timestamp\":\"2026-11-30T16:20:21.115+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"trace\":\"java.lang.NullPointerException: Cannot invoke \\\"Object.toString()\\\" because the return value of \\\"java.util.Map.get(Object)\\\" is null\\n\\tat com.bancopatito.premiacion.PremiacionController.procesar(PremiacionController.java:38)\\n\\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)\\n\\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)\\n\\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)\\n\\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)\\n\\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)\\n\\tat org.apache.catalina.core.A
+  "trace": "org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: \"{\"timestamp\":\"2026-12-01T00:05:47.946+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"trace\":\"java.lang.NullPointerException: Cannot invoke \\\"Object.toString()\\\" because the return value of \\\"java.util.Map.get(Object)\\\" is null\\n\\tat com.bancopatito.premiacion.PremiacionController.procesar(PremiacionController.java:38)\\n\\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)\\n\\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)\\n\\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)\\n\\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)\\n\\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)\\n\\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)\\n\\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)\\n\\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)\\n\\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)\\n\\tat org.apache.catalina.core.A
 ... (respuesta truncada en el documento)
 ```
 
@@ -273,14 +273,14 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
 
 - **Petición:** `GET http://localhost:8082/premiacion/historial`
 - **HTTP:** 200 OK
-- **Tiempo:** 4 ms
+- **Tiempo:** 2 ms
 - **Aserciones:** 5/5 (PASS)
 
 **Aserciones ejecutadas:**
 
-- [x] 06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)
+- [x] 06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)
 - [x] 06.2 Cuatro registros en el historial
-- [x] 06.3 RNF-05.1 Tarjetas y CVV en texto plano
+- [x] 06.3 RNF-01.1 Tarjetas y CVV en texto plano
 - [x] 06.4 Existen puntos negativos
 - [x] 06.5 Existen tarjetas duplicadas
 
@@ -294,7 +294,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
     "cvv": "842",
     "monto": 19.99,
     "puntos": 1.9989999999999999,
-    "fecha": "2026-11-30T11:20:20.869963"
+    "fecha": "2026-11-30T19:05:47.799256"
   },
   {
     "consumidor": "Luis Gomez",
@@ -302,7 +302,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
     "cvv": "119",
     "monto": 500.0,
     "puntos": 5.0,
-    "fecha": "2026-11-30T11:20:21.050876"
+    "fecha": "2026-11-30T19:05:47.897396"
   },
   {
     "consumidor": "Carlos Ruiz",
@@ -310,7 +310,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
     "cvv": "305",
     "monto": -100.0,
     "puntos": -10.0,
-    "fecha": "2026-11-30T11:20:21.069875"
+    "fecha": "2026-11-30T19:05:47.912663"
   },
   {
     "consumidor": "Ana Perez",
@@ -318,7 +318,7 @@ El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambig
     "cvv": "842",
     "monto": 19.99,
     "puntos": 1.9989999999999999,
-    "fecha": "2026-11-30T11:20:21.090432"
+    "fecha": "2026-11-30T19:05:47.927187"
   }
 ]
 ```

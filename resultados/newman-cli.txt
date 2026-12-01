@@ -3,60 +3,60 @@ newman
 Banco Patito POC - Fallos intencionales
 
 → 01 - Compra Normal y Error Decimal (Falso Positivo 200 OK)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 353ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 170ms]
   ✓  01.1 HTTP 200 falso positivo
   ✓  01.2 Puntos con artefacto double
   ✓  01.3 Rechazo de VentaFacil oculto
   ✓  01.4 Tarjetas reporta operacion enviada
 
 → 02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 348B, 10ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 348B, 7ms]
   ✓  02.1 HTTP 200
   ✓  02.2 Monto 500.00 otorga solo 5.0 puntos
   ✓  02.3 Contradiccion RF-03: el 10% de 500 seria 50
 
 → 03 - Compra Rechazada y Negativa (Fallo RF-01)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 351B, 9ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 351B, 5ms]
   ✓  03.1 HTTP 200
   ✓  03.2 Compra rechazada otorga -10.0 puntos
   ✓  03.3 No se valido estado RECHAZADA ni monto negativo
 
 → 04 - Reintento Duplicado (Fallo Idempotencia)
-  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 7ms]
+  POST http://localhost:8081/tarjetas/usar [200 OK, 362B, 5ms]
   ✓  04.1 HTTP 200 en el reintento
   ✓  04.2 Reintento procesado como una compra nueva (mismos puntos que T01)
   ✓  04.3 Tarjetas reporta la operacion como enviada
 
 → 05 - Payload Incompleto (Fuga de Stack Trace 500)
-  POST http://localhost:8081/tarjetas/usar [500 Internal Server Error, 10.97kB, 24ms]
+  POST http://localhost:8081/tarjetas/usar [500 Internal Server Error, 10.97kB, 18ms]
   ✓  05.1 HTTP 500
   ✓  05.2 NullPointerException expuesta
-  ✓  05.3 RNF-05.4 Stack trace expuesto en la respuesta
+  ✓  05.3 RNF-01.4 Stack trace expuesto en la respuesta
 
 → 06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia)
-  GET http://localhost:8082/premiacion/historial [200 OK, 765B, 4ms]
-  ✓  06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)
+  GET http://localhost:8082/premiacion/historial [200 OK, 765B, 2ms]
+  ✓  06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)
   ✓  06.2 Cuatro registros en el historial
-  ✓  06.3 RNF-05.1 Tarjetas y CVV en texto plano
+  ✓  06.3 RNF-01.1 Tarjetas y CVV en texto plano
   ✓  06.4 Existen puntos negativos
   ✓  06.5 Existen tarjetas duplicadas
 
-┌─────────────────────────┬───────────────────┬───────────────────┐
-│                         │          executed │            failed │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│              iterations │                 1 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│                requests │                 6 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│            test-scripts │                 6 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│      prerequest-scripts │                 0 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│              assertions │                21 │                 0 │
-├─────────────────────────┴───────────────────┴───────────────────┤
-│ total run duration: 483ms                                       │
-├─────────────────────────────────────────────────────────────────┤
-│ total data received: 12.19kB (approx)                           │
-├─────────────────────────────────────────────────────────────────┤
-│ average response time: 67ms [min: 4ms, max: 353ms, s.d.: 127ms] │
-└─────────────────────────────────────────────────────────────────┘
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                21 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 275ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 12.19kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 34ms [min: 2ms, max: 170ms, s.d.: 60ms] │
+└────────────────────────────────────────────────────────────────┘

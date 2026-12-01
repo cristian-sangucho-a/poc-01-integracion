@@ -5,7 +5,7 @@
     },
     "item": [
       {
-        "id": "c919df42-cc1b-42cc-8291-aa85169dc887",
+        "id": "a543c10e-5c8f-4e0b-b02b-5b6c22a8cb96",
         "name": "01 - Compra Normal y Error Decimal (Falso Positivo 200 OK)",
         "request": {
           "description": {
@@ -47,7 +47,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "0039effc-6150-4de9-bb33-1e8ffc8d8c9a",
+              "id": "a1321b57-dbae-4c58-b069-de96d4baf801",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"01.1 HTTP 200 falso positivo\", function () {",
@@ -64,13 +64,13 @@
                 "    pm.expect(body01.servicioTarjetas).to.eql(\"OPERACION_ENVIADA\");",
                 "});"
               ],
-              "_lastExecutionId": "d13c1b23-085c-4025-a31a-a417b0ce8043"
+              "_lastExecutionId": "61d33140-448a-4dd8-8943-243f86255fb8"
             }
           }
         ]
       },
       {
-        "id": "0b1a7b1f-9cad-40c2-816b-99a649eb1ef0",
+        "id": "7747147d-f857-48e9-a197-622453e035cc",
         "name": "02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03)",
         "request": {
           "description": {
@@ -112,7 +112,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "65e653c0-ec85-4ebd-b326-c96bab3b5344",
+              "id": "417aba6d-686b-4d2e-a519-625191d20666",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"02.1 HTTP 200\", function () {",
@@ -126,13 +126,13 @@
                 "    pm.expect(500 * 0.10).to.be.above(5);",
                 "});"
               ],
-              "_lastExecutionId": "0cb11402-7dd0-4e76-b32b-89c3355d5932"
+              "_lastExecutionId": "43e72ea2-288e-4b96-ae38-f6abab2ff02a"
             }
           }
         ]
       },
       {
-        "id": "db53996c-4489-4b80-8bec-3971b7ff77b4",
+        "id": "d700775f-cbdf-4e71-a6da-dbba2ca49d11",
         "name": "03 - Compra Rechazada y Negativa (Fallo RF-01)",
         "request": {
           "description": {
@@ -174,7 +174,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "c50b4e8f-d54e-4f43-99cd-29eaa69b23da",
+              "id": "07c3ac26-a121-4810-9cf9-1d7744706254",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"03.1 HTTP 200\", function () {",
@@ -188,13 +188,13 @@
                 "    pm.expect(-100).to.be.below(0);",
                 "});"
               ],
-              "_lastExecutionId": "f80ae1ce-1ab5-4f47-8963-264307296639"
+              "_lastExecutionId": "9edefeaf-7846-469b-b968-7ccbddbf6b0c"
             }
           }
         ]
       },
       {
-        "id": "9b7039ad-3259-45c9-8b35-52fb5e82afea",
+        "id": "d2049d17-970b-472c-9741-5be4c7619920",
         "name": "04 - Reintento Duplicado (Fallo Idempotencia)",
         "request": {
           "description": {
@@ -236,7 +236,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "30085918-ca7f-42f0-8f77-ece861158b57",
+              "id": "2f567bac-f315-40f6-ad14-3f2fa10c0241",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"04.1 HTTP 200 en el reintento\", function () {",
@@ -250,13 +250,13 @@
                 "    pm.expect(body04.servicioTarjetas).to.eql(\"OPERACION_ENVIADA\");",
                 "});"
               ],
-              "_lastExecutionId": "28d3c1c1-45eb-4601-b7fb-b7433b701c1e"
+              "_lastExecutionId": "bb3d7aa2-b775-46f8-9dbf-a82409722762"
             }
           }
         ]
       },
       {
-        "id": "94ddbdeb-8a32-4401-99e6-de2158cd6f04",
+        "id": "0f44b597-2c6c-46f6-aa2e-ac126bb0dedf",
         "name": "05 - Payload Incompleto (Fuga de Stack Trace 500)",
         "request": {
           "description": {
@@ -298,7 +298,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "d1f6f4e9-cfcd-4822-9c05-9a9b6a32ad97",
+              "id": "f4847201-7b2d-4345-b7d9-8b917fafaeec",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"05.1 HTTP 500\", function () {",
@@ -307,17 +307,17 @@
                 "pm.test(\"05.2 NullPointerException expuesta\", function () {",
                 "    pm.expect(pm.response.text()).to.include(\"NullPointerException\");",
                 "});",
-                "pm.test(\"05.3 RNF-05.4 Stack trace expuesto en la respuesta\", function () {",
+                "pm.test(\"05.3 RNF-01.4 Stack trace expuesto en la respuesta\", function () {",
                 "    pm.expect(pm.response.json()).to.have.property(\"trace\");",
                 "});"
               ],
-              "_lastExecutionId": "5f723b90-2b82-4b5d-8f80-f1dc4d0fcb84"
+              "_lastExecutionId": "c1b8e4fe-9766-4fa7-93ba-8b5414f07cf8"
             }
           }
         ]
       },
       {
-        "id": "0784efa0-cd36-4b1e-aa05-d901dd72c7da",
+        "id": "6f2aa4d1-8cdf-45aa-bf25-3c0111ae4b02",
         "name": "06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia)",
         "request": {
           "description": {
@@ -344,17 +344,17 @@
           {
             "listen": "test",
             "script": {
-              "id": "d806d32b-c066-451e-9b76-b1a7589e9bb6",
+              "id": "46aae56b-9bfe-4068-9b33-2dc658b2b31c",
               "type": "text/javascript",
               "exec": [
-                "pm.test(\"06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)\", function () {",
+                "pm.test(\"06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)\", function () {",
                 "    pm.response.to.have.status(200);",
                 "});",
                 "const historial06 = pm.response.json();",
                 "pm.test(\"06.2 Cuatro registros en el historial\", function () {",
                 "    pm.expect(historial06).to.have.lengthOf(4);",
                 "});",
-                "pm.test(\"06.3 RNF-05.1 Tarjetas y CVV en texto plano\", function () {",
+                "pm.test(\"06.3 RNF-01.1 Tarjetas y CVV en texto plano\", function () {",
                 "    historial06.forEach(function (r) {",
                 "        pm.expect(r.numeroTarjeta).to.be.a(\"string\");",
                 "        pm.expect(r.cvv).to.be.a(\"string\");",
@@ -370,7 +370,7 @@
                 "    pm.expect(repetidos.length).to.be.at.least(2);",
                 "});"
               ],
-              "_lastExecutionId": "b984d7c7-bb4a-425f-8b1d-b5b299bad7b5"
+              "_lastExecutionId": "52458915-5811-4132-a2bf-8e19e7fb0a75"
             }
           }
         ]
@@ -383,17 +383,17 @@
       "name": "Banco Patito POC - Fallos intencionales",
       "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
       "description": {
-        "content": "Coleccion de evidencia para la POC de Banco Patito. Ejecutar con Newman sobre los servicios recien iniciados (historial vacio). Cada pm.test valida que el defecto intencional se reproduzca: un PASS confirma el bug, no que el sistema funcione correctamente. Incluye aserciones etiquetadas con RNF-05 (seguridad: CVV/PAN en texto plano, historial sin autenticacion, stack trace expuesto). NO corregir los defectos.",
+        "content": "Coleccion de evidencia para la POC de Banco Patito. Ejecutar con Newman sobre los servicios recien iniciados (historial vacio). Cada pm.test valida que el defecto intencional se reproduzca: un PASS confirma el bug, no que el sistema funcione correctamente. Incluye aserciones etiquetadas con RNF-01 (seguridad: CVV/PAN en texto plano, historial sin autenticacion, stack trace expuesto). NO corregir los defectos.",
         "type": "text/plain"
       }
     }
   },
   "environment": {
-    "id": "3277a418-53fb-4c17-90c8-43f38992cb12",
+    "id": "e9377172-b284-40eb-99b5-724162b3fed4",
     "values": []
   },
   "globals": {
-    "id": "359d68a7-8f2d-49c7-be84-91e9249f5a33",
+    "id": "5b274ca2-1906-4a20-81f3-2ffdae0c18af",
     "values": []
   },
   "run": {
@@ -445,10 +445,10 @@
       }
     },
     "timings": {
-      "responseAverage": 67.83333333333333,
-      "responseMin": 4,
-      "responseMax": 353,
-      "responseSd": 127.68635618403226,
+      "responseAverage": 34.5,
+      "responseMin": 2,
+      "responseMax": 170,
+      "responseSd": 60.80775718058785,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -457,8 +457,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796055620666,
-      "completed": 1796055621149
+      "started": 1796083547699,
+      "completed": 1796083547974
     },
     "executions": [
       {
@@ -471,11 +471,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "f6b715eb-c609-4df7-9348-b9b2d7699d5d",
-          "httpRequestId": "259ab0f8-77cd-4f42-8fc9-62c76c9a5732"
+          "ref": "10f8e7b3-49d8-4424-ace4-5c7939a3caaa",
+          "httpRequestId": "3b395d08-c053-4e0a-999f-e11a4d036514"
         },
         "item": {
-          "id": "c919df42-cc1b-42cc-8291-aa85169dc887",
+          "id": "a543c10e-5c8f-4e0b-b02b-5b6c22a8cb96",
           "name": "01 - Compra Normal y Error Decimal (Falso Positivo 200 OK)",
           "request": {
             "description": {
@@ -517,7 +517,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "0039effc-6150-4de9-bb33-1e8ffc8d8c9a",
+                "id": "a1321b57-dbae-4c58-b069-de96d4baf801",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"01.1 HTTP 200 falso positivo\", function () {",
@@ -534,7 +534,7 @@
                   "    pm.expect(body01.servicioTarjetas).to.eql(\"OPERACION_ENVIADA\");",
                   "});"
                 ],
-                "_lastExecutionId": "d13c1b23-085c-4025-a31a-a417b0ce8043"
+                "_lastExecutionId": "61d33140-448a-4dd8-8943-243f86255fb8"
               }
             }
           ]
@@ -579,7 +579,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "7d17ec32-9eb3-4023-95c3-33c3f63c93dd",
+              "value": "1e2c01d6-308a-4668-bf18-32412cb697ce",
               "system": true
             },
             {
@@ -615,7 +615,7 @@
           }
         },
         "response": {
-          "id": "b55e224f-b165-4e6f-bf8e-965b7affc5bd",
+          "id": "f58a4724-aa6d-4085-9e23-b9cbeb28fd51",
           "status": "OK",
           "code": 200,
           "header": [
@@ -629,7 +629,7 @@
             },
             {
               "key": "Date",
-              "value": "Mon, 30 Nov 2026 16:20:21 GMT"
+              "value": "Tue, 01 Dec 2026 00:05:47 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -844,10 +844,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 353,
+          "responseTime": 170,
           "responseSize": 198
         },
-        "id": "c919df42-cc1b-42cc-8291-aa85169dc887",
+        "id": "a543c10e-5c8f-4e0b-b02b-5b6c22a8cb96",
         "assertions": [
           {
             "assertion": "01.1 HTTP 200 falso positivo",
@@ -869,15 +869,15 @@
       },
       {
         "cursor": {
-          "ref": "95e96b6d-69df-4400-98e8-c89e282859cd",
+          "ref": "235c8ac5-6a10-46c4-8aaf-7e0fd8535874",
           "length": 6,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "f97197f6-add3-4648-9a83-acd159177d9f"
+          "httpRequestId": "c6a01e8c-cc54-4bd4-a16b-15aeaf3e4ae1"
         },
         "item": {
-          "id": "0b1a7b1f-9cad-40c2-816b-99a649eb1ef0",
+          "id": "7747147d-f857-48e9-a197-622453e035cc",
           "name": "02 - Compra VIP Castigada (Requerimiento Contradictorio RF-03)",
           "request": {
             "description": {
@@ -919,7 +919,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "65e653c0-ec85-4ebd-b326-c96bab3b5344",
+                "id": "417aba6d-686b-4d2e-a519-625191d20666",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"02.1 HTTP 200\", function () {",
@@ -933,7 +933,7 @@
                   "    pm.expect(500 * 0.10).to.be.above(5);",
                   "});"
                 ],
-                "_lastExecutionId": "0cb11402-7dd0-4e76-b32b-89c3355d5932"
+                "_lastExecutionId": "43e72ea2-288e-4b96-ae38-f6abab2ff02a"
               }
             }
           ]
@@ -978,7 +978,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "728124fb-3eef-4a56-981d-f0adfca403fc",
+              "value": "c0dcf477-d47f-41ce-9166-85a0d6cdebd3",
               "system": true
             },
             {
@@ -1014,7 +1014,7 @@
           }
         },
         "response": {
-          "id": "b7e43550-2010-4249-b4e7-307d2a6373c7",
+          "id": "98abb3e4-4488-4f24-a1d1-4c822d054486",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1028,7 +1028,7 @@
             },
             {
               "key": "Date",
-              "value": "Mon, 30 Nov 2026 16:20:21 GMT"
+              "value": "Tue, 01 Dec 2026 00:05:47 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -1229,10 +1229,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 10,
+          "responseTime": 7,
           "responseSize": 184
         },
-        "id": "0b1a7b1f-9cad-40c2-816b-99a649eb1ef0",
+        "id": "7747147d-f857-48e9-a197-622453e035cc",
         "assertions": [
           {
             "assertion": "02.1 HTTP 200",
@@ -1250,15 +1250,15 @@
       },
       {
         "cursor": {
-          "ref": "1f49f85f-529d-41a6-b635-ff2e4e2c3118",
+          "ref": "bad169cb-8f73-401d-825a-cfde9a504cfe",
           "length": 6,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "14d0bcf2-7e48-4d04-8dc2-9030b14ddc0b"
+          "httpRequestId": "c64529b2-41bd-48a1-9ca6-4c037b15e76b"
         },
         "item": {
-          "id": "db53996c-4489-4b80-8bec-3971b7ff77b4",
+          "id": "d700775f-cbdf-4e71-a6da-dbba2ca49d11",
           "name": "03 - Compra Rechazada y Negativa (Fallo RF-01)",
           "request": {
             "description": {
@@ -1300,7 +1300,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "c50b4e8f-d54e-4f43-99cd-29eaa69b23da",
+                "id": "07c3ac26-a121-4810-9cf9-1d7744706254",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"03.1 HTTP 200\", function () {",
@@ -1314,7 +1314,7 @@
                   "    pm.expect(-100).to.be.below(0);",
                   "});"
                 ],
-                "_lastExecutionId": "f80ae1ce-1ab5-4f47-8963-264307296639"
+                "_lastExecutionId": "9edefeaf-7846-469b-b968-7ccbddbf6b0c"
               }
             }
           ]
@@ -1359,7 +1359,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "50644691-5717-4427-9138-3089f871821c",
+              "value": "51c9baa6-5e4d-4021-8559-38fb91342444",
               "system": true
             },
             {
@@ -1395,7 +1395,7 @@
           }
         },
         "response": {
-          "id": "12f2c8c3-5e92-43ba-a4db-7cf4cf01717a",
+          "id": "654740ac-0690-4711-a785-5e56bddc16d3",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1409,7 +1409,7 @@
             },
             {
               "key": "Date",
-              "value": "Mon, 30 Nov 2026 16:20:21 GMT"
+              "value": "Tue, 01 Dec 2026 00:05:47 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -1613,10 +1613,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 9,
+          "responseTime": 5,
           "responseSize": 187
         },
-        "id": "db53996c-4489-4b80-8bec-3971b7ff77b4",
+        "id": "d700775f-cbdf-4e71-a6da-dbba2ca49d11",
         "assertions": [
           {
             "assertion": "03.1 HTTP 200",
@@ -1634,15 +1634,15 @@
       },
       {
         "cursor": {
-          "ref": "607f43b6-d041-469f-8721-f79c52205c10",
+          "ref": "8368c34f-04ab-4990-b755-69406f9c9eca",
           "length": 6,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "31200323-8f39-4491-8195-12c1f1b22437"
+          "httpRequestId": "1d383ac4-2918-4871-84d4-5c25cefb0d52"
         },
         "item": {
-          "id": "9b7039ad-3259-45c9-8b35-52fb5e82afea",
+          "id": "d2049d17-970b-472c-9741-5be4c7619920",
           "name": "04 - Reintento Duplicado (Fallo Idempotencia)",
           "request": {
             "description": {
@@ -1684,7 +1684,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "30085918-ca7f-42f0-8f77-ece861158b57",
+                "id": "2f567bac-f315-40f6-ad14-3f2fa10c0241",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"04.1 HTTP 200 en el reintento\", function () {",
@@ -1698,7 +1698,7 @@
                   "    pm.expect(body04.servicioTarjetas).to.eql(\"OPERACION_ENVIADA\");",
                   "});"
                 ],
-                "_lastExecutionId": "28d3c1c1-45eb-4601-b7fb-b7433b701c1e"
+                "_lastExecutionId": "bb3d7aa2-b775-46f8-9dbf-a82409722762"
               }
             }
           ]
@@ -1743,7 +1743,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "eec570cf-3bce-4e55-a5a6-340cf1855f1f",
+              "value": "1155fe2e-e323-4892-97f9-199394c46e81",
               "system": true
             },
             {
@@ -1779,7 +1779,7 @@
           }
         },
         "response": {
-          "id": "8da797e6-802a-4b7a-9de4-e5e00483952d",
+          "id": "91c00a26-2b44-45ad-b396-988dc1ae1c20",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1793,7 +1793,7 @@
             },
             {
               "key": "Date",
-              "value": "Mon, 30 Nov 2026 16:20:21 GMT"
+              "value": "Tue, 01 Dec 2026 00:05:47 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -2008,10 +2008,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 7,
+          "responseTime": 5,
           "responseSize": 198
         },
-        "id": "9b7039ad-3259-45c9-8b35-52fb5e82afea",
+        "id": "d2049d17-970b-472c-9741-5be4c7619920",
         "assertions": [
           {
             "assertion": "04.1 HTTP 200 en el reintento",
@@ -2029,15 +2029,15 @@
       },
       {
         "cursor": {
-          "ref": "9dc03ef0-fe9a-4769-b9c3-de94e7d93b56",
+          "ref": "ce15fc46-8da2-4eb9-81ca-7e2cbdd5821f",
           "length": 6,
           "cycles": 1,
           "position": 4,
           "iteration": 0,
-          "httpRequestId": "c18d4c02-47e6-4452-9651-4f40dd88305e"
+          "httpRequestId": "eb93a890-4d24-4e54-85fc-787a83de3c4a"
         },
         "item": {
-          "id": "94ddbdeb-8a32-4401-99e6-de2158cd6f04",
+          "id": "0f44b597-2c6c-46f6-aa2e-ac126bb0dedf",
           "name": "05 - Payload Incompleto (Fuga de Stack Trace 500)",
           "request": {
             "description": {
@@ -2079,7 +2079,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "d1f6f4e9-cfcd-4822-9c05-9a9b6a32ad97",
+                "id": "f4847201-7b2d-4345-b7d9-8b917fafaeec",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"05.1 HTTP 500\", function () {",
@@ -2088,11 +2088,11 @@
                   "pm.test(\"05.2 NullPointerException expuesta\", function () {",
                   "    pm.expect(pm.response.text()).to.include(\"NullPointerException\");",
                   "});",
-                  "pm.test(\"05.3 RNF-05.4 Stack trace expuesto en la respuesta\", function () {",
+                  "pm.test(\"05.3 RNF-01.4 Stack trace expuesto en la respuesta\", function () {",
                   "    pm.expect(pm.response.json()).to.have.property(\"trace\");",
                   "});"
                 ],
-                "_lastExecutionId": "5f723b90-2b82-4b5d-8f80-f1dc4d0fcb84"
+                "_lastExecutionId": "c1b8e4fe-9766-4fa7-93ba-8b5414f07cf8"
               }
             }
           ]
@@ -2137,7 +2137,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "92f5706f-5590-428d-ae78-71c569d25639",
+              "value": "7b3f5eb4-ee12-4fcb-a6df-f4c4d8e80fb0",
               "system": true
             },
             {
@@ -2173,7 +2173,7 @@
           }
         },
         "response": {
-          "id": "161edcc5-cff5-424a-a5b5-8d0f850e0feb",
+          "id": "cd75f22a-1eaa-479d-a045-87cf2fa657de",
           "status": "Internal Server Error",
           "code": 500,
           "header": [
@@ -2187,7 +2187,7 @@
             },
             {
               "key": "Date",
-              "value": "Mon, 30 Nov 2026 16:20:21 GMT"
+              "value": "Tue, 01 Dec 2026 00:05:47 GMT"
             },
             {
               "key": "Connection",
@@ -2217,23 +2217,23 @@
               54,
               45,
               49,
-              49,
+              50,
               45,
-              51,
               48,
+              49,
               84,
-              49,
-              54,
-              58,
-              50,
+              48,
               48,
               58,
-              50,
-              49,
+              48,
+              53,
+              58,
+              52,
+              55,
               46,
-              49,
-              50,
-              54,
+              57,
+              53,
+              53,
               43,
               48,
               48,
@@ -2425,23 +2425,23 @@
               54,
               45,
               49,
-              49,
+              50,
               45,
-              51,
               48,
+              49,
               84,
-              49,
-              54,
-              58,
-              50,
+              48,
               48,
               58,
-              50,
-              49,
-              46,
-              49,
-              49,
+              48,
               53,
+              58,
+              52,
+              55,
+              46,
+              57,
+              52,
+              54,
               43,
               48,
               48,
@@ -13017,10 +13017,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 24,
+          "responseTime": 18,
           "responseSize": 10817
         },
-        "id": "94ddbdeb-8a32-4401-99e6-de2158cd6f04",
+        "id": "0f44b597-2c6c-46f6-aa2e-ac126bb0dedf",
         "assertions": [
           {
             "assertion": "05.1 HTTP 500",
@@ -13031,22 +13031,22 @@
             "skipped": false
           },
           {
-            "assertion": "05.3 RNF-05.4 Stack trace expuesto en la respuesta",
+            "assertion": "05.3 RNF-01.4 Stack trace expuesto en la respuesta",
             "skipped": false
           }
         ]
       },
       {
         "cursor": {
-          "ref": "b4c251c4-7f4c-4f27-ac15-46271341a277",
+          "ref": "07f0246b-3c18-42b0-84a5-d03244463863",
           "length": 6,
           "cycles": 1,
           "position": 5,
           "iteration": 0,
-          "httpRequestId": "feb5ed41-1fc7-4e26-a9ba-4892c968dc5f"
+          "httpRequestId": "f388be14-a61c-4272-82f8-8787aa8d4693"
         },
         "item": {
-          "id": "0784efa0-cd36-4b1e-aa05-d901dd72c7da",
+          "id": "6f2aa4d1-8cdf-45aa-bf25-3c0111ae4b02",
           "name": "06 - Auditoria Total (Fuga PCI-DSS e Inconsistencia)",
           "request": {
             "description": {
@@ -13073,17 +13073,17 @@
             {
               "listen": "test",
               "script": {
-                "id": "d806d32b-c066-451e-9b76-b1a7589e9bb6",
+                "id": "46aae56b-9bfe-4068-9b33-2dc658b2b31c",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)\", function () {",
+                  "pm.test(\"06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "const historial06 = pm.response.json();",
                   "pm.test(\"06.2 Cuatro registros en el historial\", function () {",
                   "    pm.expect(historial06).to.have.lengthOf(4);",
                   "});",
-                  "pm.test(\"06.3 RNF-05.1 Tarjetas y CVV en texto plano\", function () {",
+                  "pm.test(\"06.3 RNF-01.1 Tarjetas y CVV en texto plano\", function () {",
                   "    historial06.forEach(function (r) {",
                   "        pm.expect(r.numeroTarjeta).to.be.a(\"string\");",
                   "        pm.expect(r.cvv).to.be.a(\"string\");",
@@ -13099,7 +13099,7 @@
                   "    pm.expect(repetidos.length).to.be.at.least(2);",
                   "});"
                 ],
-                "_lastExecutionId": "b984d7c7-bb4a-425f-8b1d-b5b299bad7b5"
+                "_lastExecutionId": "52458915-5811-4132-a2bf-8e19e7fb0a75"
               }
             }
           ]
@@ -13140,7 +13140,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "46b897f0-737f-403e-bbd7-2ce7a78b94c3",
+              "value": "ade26871-1e79-4c09-9a85-a361cbf147a7",
               "system": true
             },
             {
@@ -13162,7 +13162,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "109ede7d-4671-4735-9da6-e6284ebad365",
+          "id": "6fc5012a-dcb6-4785-8046-43f64f0a19f2",
           "status": "OK",
           "code": 200,
           "header": [
@@ -13176,7 +13176,7 @@
             },
             {
               "key": "Date",
-              "value": "Mon, 30 Nov 2026 16:20:21 GMT"
+              "value": "Tue, 01 Dec 2026 00:05:47 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -13330,20 +13330,20 @@
               48,
               84,
               49,
-              49,
+              57,
               58,
-              50,
               48,
+              53,
               58,
-              50,
-              48,
+              52,
+              55,
               46,
-              56,
-              54,
+              55,
               57,
               57,
+              50,
+              53,
               54,
-              51,
               34,
               125,
               44,
@@ -13472,19 +13472,19 @@
               48,
               84,
               49,
-              49,
+              57,
               58,
-              50,
-              48,
-              58,
-              50,
-              49,
-              46,
               48,
               53,
-              48,
-              56,
+              58,
+              52,
               55,
+              46,
+              56,
+              57,
+              55,
+              51,
+              57,
               54,
               34,
               125,
@@ -13618,20 +13618,20 @@
               48,
               84,
               49,
-              49,
-              58,
-              50,
-              48,
-              58,
-              50,
-              49,
-              46,
-              48,
-              54,
               57,
-              56,
-              55,
+              58,
+              48,
               53,
+              58,
+              52,
+              55,
+              46,
+              57,
+              49,
+              50,
+              54,
+              54,
+              51,
               34,
               125,
               44,
@@ -13774,33 +13774,33 @@
               48,
               84,
               49,
-              49,
-              58,
-              50,
-              48,
-              58,
-              50,
-              49,
-              46,
-              48,
               57,
+              58,
               48,
+              53,
+              58,
               52,
-              51,
+              55,
+              46,
+              57,
               50,
+              55,
+              49,
+              56,
+              55,
               34,
               125,
               93
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 2,
           "responseSize": 601
         },
-        "id": "0784efa0-cd36-4b1e-aa05-d901dd72c7da",
+        "id": "6f2aa4d1-8cdf-45aa-bf25-3c0111ae4b02",
         "assertions": [
           {
-            "assertion": "06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)",
+            "assertion": "06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)",
             "skipped": false
           },
           {
@@ -13808,7 +13808,7 @@
             "skipped": false
           },
           {
-            "assertion": "06.3 RNF-05.1 Tarjetas y CVV en texto plano",
+            "assertion": "06.3 RNF-01.1 Tarjetas y CVV en texto plano",
             "skipped": false
           },
           {

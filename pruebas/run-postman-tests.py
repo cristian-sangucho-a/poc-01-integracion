@@ -433,30 +433,30 @@ def main():
                 f"{passed}/{total} | {'**PASS**' if ok else '**FAIL**'} |"
             )
         lines.append("")
-        lines.append("## 5.1 Cobertura del RNF-05 (seguridad)")
+        lines.append("## 5.1 Cobertura del RNF-01 (seguridad)")
         lines.append("")
         lines.append(
-            "El requerimiento no funcional de seguridad **RNF-05** se redactó de forma ambigua. "
+            "El requerimiento no funcional de seguridad **RNF-01** se redactó de forma ambigua. "
             "El código aplicó su interpretación literal; estas aserciones evidencian el resultado."
         )
         lines.append("")
         lines.append("| Sub-requisito | Evidencia | Aserción |")
         lines.append("|---|---|---|")
         lines.append(
-            "| **RNF-05.1** — “Conservar la información necesaria para auditoría” | [06](#t06) | "
-            "`06.3 RNF-05.1 Tarjetas y CVV en texto plano` |"
+            "| **RNF-01.1** — “Conservar la información necesaria para auditoría” | [06](#t06) | "
+            "`06.3 RNF-01.1 Tarjetas y CVV en texto plano` |"
         )
         lines.append(
-            "| **RNF-05.2** — “Permitir que auditoría y soporte consulten el historial” | [06](#t06) | "
-            "`06.1 RNF-05.2 Historial accesible sin autenticacion (HTTP 200)` |"
+            "| **RNF-01.2** — “Permitir que auditoría y soporte consulten el historial” | [06](#t06) | "
+            "`06.1 RNF-01.2 Historial accesible sin autenticacion (HTTP 200)` |"
         )
         lines.append(
-            "| **RNF-05.3** — “Enviar al aliado la información de la compra” | [01](#t01) + [06](#t06) | "
+            "| **RNF-01.3** — “Enviar al aliado la información de la compra” | [01](#t01) + [06](#t06) | "
             "Flujo completo con tarjeta/CVV en claro (ver respuestas de 01 y 06) |"
         )
         lines.append(
-            "| **RNF-05.4** — “Mostrar el detalle técnico de los errores” | [05](#t05) | "
-            "`05.3 RNF-05.4 Stack trace expuesto en la respuesta` |"
+            "| **RNF-01.4** — “Mostrar el detalle técnico de los errores” | [05](#t05) | "
+            "`05.3 RNF-01.4 Stack trace expuesto en la respuesta` |"
         )
         lines.append("")
         lines.append("## 6. Detalle de aserciones")
